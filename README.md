@@ -1,39 +1,47 @@
-# Activity 3
+# Assignment 3
 Name: Barot Pranav
 Student ID: 16373096
 
-# Token Address: 0x8464135c8f25da09e49bc8782676a84730c318bc
-<img width="1067" height="336" alt="image" src="https://github.com/user-attachments/assets/60c52a49-28d9-4b4d-81e9-81839430b589" />
-deploy block 1n
+This project implements an ERC-20 token called CampusCredit using Hardhat and ethers.js. 
+It includes minting, transferring, and role-based permissions functionality.  
 
-<img width="930" height="250" alt="image" src="https://github.com/user-attachments/assets/0c3b9d59-534f-461a-a004-405ac5b1102d" />
+<img width="940" height="559" alt="image" src="https://github.com/user-attachments/assets/ffd1e48a-56e5-4471-884e-7b8f6ac416bd" />
+this is npx hardhat node output
 
-<img width="1046" height="300" alt="image" src="https://github.com/user-attachments/assets/30fa52f0-af8b-492d-8137-9f0c7bb0c90e" />
+this is the output of the compilation: npx hardhat compile and also deployment 
+<img width="940" height="562" alt="image" src="https://github.com/user-attachments/assets/0fd306bd-d441-451a-865f-04c0620a3fb6" />
 
-# Console Output 
-<img width="941" height="258" alt="image" src="https://github.com/user-attachments/assets/05c3bfef-4ec9-48ef-88eb-4c9a118ffb1a" />
-From contract events & constructor:
+this is the output of the interact.js
+<img width="940" height="544" alt="image" src="https://github.com/user-attachments/assets/97900d3c-59a7-46d8-acd2-df256fedc325" />
+<img width="940" height="582" alt="image" src="https://github.com/user-attachments/assets/35e3af6c-652a-4369-84b9-a454d718cf1f" />
 
-Roles granted at deploy:
+This version will:
+1.	Mint 1000 CC to your own wallet.
+2.	Transfer 250 CC to the specified recipient.
+3.	Print total supply, sender balance, and recipient balance.
+4.	Stop if the contract is paused or if the wallet is not an admin.
 
-DEFAULT_ADMIN_ROLE → Admin
+<img width="940" height="567" alt="image" src="https://github.com/user-attachments/assets/5170cf2c-c079-4e7e-bf52-5996146fb0d5" />
 
-MINTER_ROLE → Minter
+This project implements a CampusCredit (CAMP) ERC-20 token using Hardhat and ethers.js. The token supports minting, transferring, and role-based access control. The admin wallet can mint new tokens and transfer them to other addresses. This assignment demonstrates the creation, deployment, and interaction with a custom ERC-20 token on a local blockchain network.
 
-PAUSER_ROLE → Pauser
-<img width="995" height="685" alt="image" src="https://github.com/user-attachments/assets/9f5971a1-7ed6-45f7-aa27-c7d1e18c3a32" />
-<img width="1144" height="221" alt="image" src="https://github.com/user-attachments/assets/e1f9a9c6-2d2a-4e8f-840e-8c8484dee8fc" />
 
-# Short note on gas Awareness
-Our batch airdrop is gas-aware because it executes multiple token transfers in a single transaction rather than sending them individually. This design amortizes the gas cost across all recipients, reducing overhead.
+.env example:
+# RPC URL for the blockchain network
+DIDLAB_RPC_URL=https://your-rpc-url
 
-Key gas-saving features:
-Custom Errors – The contract uses ArrayLengthMismatch and CapExceeded errors instead of require() strings, which are cheaper in gas when reverting.
-Calldata Usage – Recipients and amounts are passed as calldata arrays, minimizing memory copying and lowering gas.
-Unchecked Loops – The for loops use unchecked { ++i; } to skip redundant overflow checks, saving gas on iteration.
-Single Transaction Amortization – Instead of multiple transfer() calls, minting to all recipients at once reduces total gas by ~25.65% as shown in our output:
+# Chain ID of the network
+CHAIN_ID=your-chain-id
 
-Batch gasUsed: 77899
-Singles total gasUsed: 104780
-Singles total gasUsed: 104780
-This demonstrates that batching transactions in a smart contract is significantly more efficient than sending individual transfers.
+# Private key of your wallet 
+PRIVATE_KEY=your-private-key
+
+# Token details
+TOKEN_NAME=CampusCredit
+TOKEN_SYMBOL=CAMP
+TOKEN_CAP=2000000
+TOKEN_INITIAL=1000000
+TOKEN_ADDRESS=your-deployed-token-address
+
+
+
