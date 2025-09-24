@@ -34,13 +34,18 @@ DIDLAB_RPC_URL=https://your-rpc-url
 CHAIN_ID=your-chain-id
 
 # Private key of your wallet 
+
 PRIVATE_KEY=your-private-key
 
-# Token details
+ Token details
 TOKEN_NAME=CampusCredit
+
 TOKEN_SYMBOL=CAMP
+
 TOKEN_CAP=2000000
+
 TOKEN_INITIAL=1000000
+
 TOKEN_ADDRESS=your-deployed-token-address
 
 
